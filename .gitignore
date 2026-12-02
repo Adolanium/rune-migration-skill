@@ -1,0 +1,22 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary test and verification outputs
+out/
+artifacts/
+*.png
+*.mp4
+*.jsonl
+!demo/**
+
+# Logs
+*.log
