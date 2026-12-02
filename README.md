@@ -52,21 +52,22 @@ Existing applications encode years of accumulated domain rules, API contracts, d
 ### Before & After Concept
 
 ```text
-BEFORE (Example: Electron + React + Node.js API)         AFTER (Native Rune UI + Preserved Backend)
-─────────────────────────────────────────────────        ──────────────────────────────────────────────────
-┌───────────────────────────────────────────────┐        ┌────────────────────────────────────────────────┐
-│ Chromium / Electron Shell (REPLACE)           │        │ Native Rune UI (Rust + Metal / wgpu)         │
-│  ├── React DOM + CSS Views                    │  ───▶  │  ├── Plain Rust views & app-specific Kit theme │
-│  ├── Client Store & Router (ADAPT)            │        │  ├── State S + rune::machine + AccessKit a11y  │
-│  └── Preload / IPC Bridge (ADAPT)             │        │  └── Off-UI-thread client (Latest / task)      │
-└───────────────────────┬───────────────────────┘        └───────────────────────┬────────────────────────┘
-                        │ HTTPS / WS / SQLite                                    │ Same HTTPS / WS / SQLite
-┌───────────────────────▼───────────────────────┐        ┌───────────────────────▼────────────────────────┐
-│ Existing Backend, Data & Security (PRESERVE)  │  ───▶  │ Existing Backend, Data & Security (PRESERVE)   │
-│  ├── Node.js / Python / Go / Rust Services    │        │  ├── Same Backend Services (untouched)         │
-│  ├── Database Schemas & Local Data Formats    │        │  ├── Same Database Schemas & User Data         │
-│  └── Auth, Validation & Integrations          │        │  └── Same Auth, Validation & Integrations      │
-└───────────────────────────────────────────────┘        └────────────────────────────────────────────────┘
+BEFORE (Electron + React + Node.js)           AFTER (Native Rune UI + Same Backend)
+────────────────────────────────────────      ────────────────────────────────────────
+┌──────────────────────────────────────┐      ┌──────────────────────────────────────┐
+│ Chromium / Electron Shell (REPLACE)  │      │ Native Rune UI (Rust + Metal/wgpu)   │
+│  ├── React DOM + CSS Views           │      │  ├── Plain Rust views & Kit theme    │
+│  ├── Client Store & Router (ADAPT)   │ ---> │  ├── State S + rune::machine + a11y  │
+│  └── Preload / IPC Bridge (ADAPT)    │      │  └── Off-UI client (Latest / task)   │
+└─────────────────┬────────────────────┘      └─────────────────┬────────────────────┘
+                  │ HTTPS / WS / DB                             │ Same HTTPS / WS / DB
+                  v                                             v
+┌──────────────────────────────────────┐      ┌──────────────────────────────────────┐
+│ Backend, Data & Security (PRESERVE)  │      │ Backend, Data & Security (PRESERVE)  │
+│  ├── Node.js / Python / Go / Rust    │      │  ├── Same Backend Services           │
+│  ├── DB Schemas & Local Data         │ ---> │  ├── Same DB Schemas & User Data     │
+│  └── Auth, Validation & Services     │      │  └── Same Auth & Integrations        │
+└──────────────────────────────────────┘      └──────────────────────────────────────┘
 ```
 
 ---
